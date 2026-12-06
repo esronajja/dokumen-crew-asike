@@ -908,10 +908,10 @@ function verifikasiPin() {
       alertBox.style.display = "block";
       alertBox.innerHTML =
         "⚠️ PERINGATAN KEAMANAN! PIN SALAH (Percobaan ke-" + jumlahSalahPin + ").<br>" +
-        "Akses EDIT DOKUMEN hanya untuk Pemilik (Esron Stepanus Pandjaitan).<br>" +
+        "Akses EDIT DOKUMEN hanya untuk Pemilik (THIRD OFFICER).<br>" +
         "Laporan percobaan akses tidak sah sedang dikirim ke email pemilik (" + emailTujuan + ").";
     }
-    alert("⚠️ PERINGATAN KEAMANAN!\nPIN yang Anda masukkan SALAH!\n\nHanya ESRON STEPANUS PANDJAITAN yang berhak mengakses EDIT DOKUMEN.\nNotifikasi peringatan otomatis dikirim ke email pemilik.");
+    alert("⚠️ PERINGATAN KEAMANAN!\nPIN yang Anda masukkan SALAH!\n\nHanya THIRD OFFICER yang berhak mengakses EDIT DOKUMEN.\nNotifikasi peringatan otomatis dikirim ke email pemilik.");
     kirimPeringatanEmail(val, waktu, perangkat);
     document.getElementById("pinInput").value = "";
   }
