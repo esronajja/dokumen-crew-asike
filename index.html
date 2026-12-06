@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>MV. ASIKE GLOBAL — Rekap Dokumen Crew &amp; Edit Dokumen</title>
 <style>
   :root {
@@ -36,7 +36,7 @@
     padding: 7px 0;
     position: sticky;
     top: 0;
-    z-index: 120;
+    z-index: 100;
     box-shadow: 0 2px 8px rgba(220, 38, 38, 0.12);
   }
   .ticker-track {
@@ -44,7 +44,6 @@
     padding-left: 100%;
     animation: marqueeScroll 18s linear infinite;
   }
-  .ticker-bar:hover .ticker-track { animation-play-state: paused; }
   .ticker-text {
     color: var(--red-600);
     font-weight: 800;
@@ -67,35 +66,35 @@
   .topbar {
     background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
     color: #fff;
-    padding: 13px 18px;
+    padding: 12px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     position: sticky;
     top: 33px;
-    z-index: 110;
+    z-index: 95;
     box-shadow: 0 6px 20px rgba(6, 15, 30, 0.25);
     border-bottom: 1px solid rgba(56, 189, 248, 0.25);
   }
-  .brand-wrap { display: flex; align-items: center; gap: 11px; }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
   .brand-icon {
     width: 36px; height: 36px; border-radius: 9px;
     background: linear-gradient(135deg, var(--cyan-500), #2563eb);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 14px; color: #fff;
-    box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
+    font-weight: 800; font-size: 14px; color: #fff; flex-shrink: 0;
   }
   .topbar h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.4px; }
   .topbar small { display: block; font-size: 11px; color: var(--cyan-400); font-weight: 500; }
-  .top-actions { display: flex; gap: 8px; }
+  .top-actions { display: flex; gap: 8px; flex-shrink: 0; }
 
   .btn {
-    border: none; border-radius: 8px; padding: 9px 14px; font-size: 12px;
+    border: none; border-radius: 8px; padding: 10px 14px; font-size: 12px;
     font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    transition: transform 0.15s ease;
-    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(14, 165, 233, 0.25);
+    user-select: none;
   }
-  .btn:active { transform: scale(0.96); }
+  .btn:active { opacity: 0.85; }
   .btn-primary {
     background: linear-gradient(135deg, var(--cyan-500), #2563eb);
     color: #fff; box-shadow: 0 3px 10px rgba(14, 165, 233, 0.35);
@@ -109,7 +108,7 @@
 
   /* KPI Cards */
   .stats-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 10px; margin-bottom: 14px;
   }
   .stat-card {
@@ -124,7 +123,7 @@
 
   /* Document Sheet */
   .doc-sheet {
-    background: var(--card); border-radius: 12px; padding: 20px;
+    background: var(--card); border-radius: 12px; padding: 18px;
     box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06); border: 1px solid #dbe3ec;
   }
   .doc-header {
@@ -138,8 +137,8 @@
   .doc-header .sub-vessel { margin: 3px 0 0; font-size: 12px; font-weight: 700; color: var(--navy-800); }
 
   .meta-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 10px; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px; background: #f8fafc;
     padding: 11px 14px; border-radius: 8px; border: 1px solid #cbd5e1;
     margin-bottom: 14px; font-size: 12px;
   }
@@ -149,14 +148,15 @@
     display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center;
   }
   .toolbar input {
-    flex: 1; min-width: 210px; padding: 9px 13px; border: 1.5px solid #cbd5e1;
+    flex: 1; min-width: 210px; padding: 10px 13px; border: 1.5px solid #cbd5e1;
     border-radius: 8px; font-size: 13px; outline: none;
   }
   .toolbar input:focus { border-color: var(--cyan-500); }
   .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
   .pill {
-    padding: 7px 11px; border-radius: 20px; border: 1px solid #cbd5e1;
-    background: #fff; font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    padding: 8px 12px; border-radius: 20px; border: 1px solid #cbd5e1;
+    background: #fff; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    cursor: pointer; touch-action: manipulation;
   }
   .pill.active { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
 
@@ -172,7 +172,6 @@
   }
   td { padding: 8px 7px; border: 1px solid #cbd5e1; vertical-align: middle; }
   tr:nth-child(even) td { background: #f8fafc; }
-  tr:hover td { background: #eff6ff; }
   .center { text-align: center; }
   .bold { font-weight: 700; }
   .badge {
@@ -212,8 +211,8 @@
 
   /* Modal Edit Dokumen */
   .modal-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(6, 15, 30, 0.75);
-    z-index: 250; overflow-y: auto; padding: 14px;
+    display: none; position: fixed; inset: 0; background: rgba(6, 15, 30, 0.78);
+    z-index: 9999; overflow-y: auto; padding: 14px;
   }
   .modal-card {
     background: #fff; max-width: 700px; margin: 12px auto; border-radius: 14px;
@@ -225,8 +224,9 @@
   }
   .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
   .tab-btn {
-    padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+    padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
     background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer;
+    touch-action: manipulation;
   }
   .tab-btn.active { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
   .tab-pane { display: none; }
@@ -247,7 +247,7 @@
     .grid-2 { grid-template-columns: 1fr; }
   }
 
-  /* PENGATURAN CETAK FULL 1 HALAMAN A4 RAPI */
+  /* PENGATURAN CETAK FULL 1 HALAMAN A4 LANSKAP RAPI */
   @media print {
     * {
       -webkit-print-color-adjust: exact !important;
@@ -353,7 +353,7 @@
     .qr-box {
       padding: 4px 6px !important;
     }
-    .qr-box img, .qr-box canvas {
+    .qr-box img {
       width: 66px !important;
       height: 66px !important;
     }
@@ -389,8 +389,8 @@
     </div>
   </div>
   <div class="top-actions">
-    <button type="button" class="btn btn-outline" id="btnPrint">Cetak A4</button>
-    <button type="button" class="btn btn-primary" id="btnOpenAdmin">EDIT DOKUMEN</button>
+    <button type="button" class="btn btn-outline" onclick="window.print()">Cetak A4</button>
+    <button type="button" class="btn btn-primary" onclick="bukaEditorDokumen()">EDIT DOKUMEN</button>
   </div>
 </div>
 
@@ -429,12 +429,12 @@
     </div>
 
     <div class="toolbar no-print">
-      <input type="text" id="searchInput" placeholder="Cari nama crew, jabatan, nomor buku pelaut, CoC, atau BST...">
+      <input type="text" id="searchInput" placeholder="Cari nama crew, jabatan, nomor buku pelaut, CoC, atau BST..." onkeyup="filterTabel()" oninput="filterTabel()">
       <div class="filter-pills">
-        <button type="button" class="pill active" data-filter="all">Semua (21)</button>
-        <button type="button" class="pill" data-filter="officer">Perwira</button>
-        <button type="button" class="pill" data-filter="rating">Rating &amp; Cadet</button>
-        <button type="button" class="pill" data-filter="warn">Proses / Perhatian</button>
+        <button type="button" class="pill active" onclick="pilihFilter('all', this)">Semua (21)</button>
+        <button type="button" class="pill" onclick="pilihFilter('officer', this)">Perwira</button>
+        <button type="button" class="pill" onclick="pilihFilter('rating', this)">Rating &amp; Cadet</button>
+        <button type="button" class="pill" onclick="pilihFilter('warn', this)">Proses / Perhatian</button>
       </div>
     </div>
 
@@ -455,77 +455,13 @@
             <th>Sertifikat Rating / Able</th>
           </tr>
         </thead>
-        <tbody id="crewTbody"></tbody>
-      </table>
-    </div>
-
-    <div class="note-box">
-      Catatan: Apabila terdapat kesalahan penulisan nama, nomor dokumen, atau dokumen Anda sudah diperpanjang, harap segera melapor kepada Third Officer untuk pembaruan data.
-    </div>
-
-    <div class="sig-grid">
-      <div class="sig-box">
-        <div>Mengetahui,</div>
-        <img id="imgSigMaster" class="sig-img" alt="TTD &amp; Stempel Nakhoda">
-        <div>
-          <div class="sig-line" id="dispMaster">WENSESLAUS S. ONTHONI</div>
-          <div class="sig-role">NAKHODA</div>
-        </div>
-      </div>
-
-      <div class="qr-box">
-        <div style="font-size:9.5px; font-weight:800; color:var(--navy-900); margin-bottom:3px;">VERIFIKASI ONLINE</div>
-        <div id="qrcode"></div>
-        <small id="dispQrUrl">https://esronajja.github.io/dokumen-crew-asike/</small>
-      </div>
-
-      <div class="sig-box">
-        <div>Dibuat oleh,</div>
-        <img id="imgSigOfficer" class="sig-img" alt="TTD &amp; Stempel Third Officer">
-        <div>
-          <div class="sig-line" id="dispOfficer">ESRON STEPANUS</div>
-          <div class="sig-role">THIRD OFFICER</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL EDIT DOKUMEN -->
-<div class="modal-backdrop no-print" id="adminModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <strong style="font-size:15px; color:var(--navy-900);">Edit Dokumen Kapal (Android / HP)</strong>
-      <button type="button" class="btn btn-outline" id="btnCloseAdmin">Tutup</button>
-    </div>
-
-    <div id="loginView">
-      <div class="form-group">
-        <label>Masukkan PIN Edit Dokumen:</label>
-        <input type="password" id="pinInput" inputmode="numeric" placeholder="Masukkan PIN (301298)">
-      </div>
-      <button type="button" class="btn btn-navy" style="width:100%; justify-content:center;" id="btnCheckPin">Buka Editor Dokumen</button>
-    </div>
-
-    <div id="adminContent" style="display:none;">
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="tabCrew">1. Update Dokumen Crew</button>
-        <button type="button" class="tab-btn" data-tab="tabSig">2. Tanda Tangan &amp; Stempel</button>
-        <button type="button" class="tab-btn" data-tab="tabInfo">3. Info Kapal &amp; Backup</button>
-      </div>
-
-      <!-- TAB 1: UPDATE CREW -->
-      <div id="tabCrew" class="tab-pane active">
-        <div class="form-group">
-          <label>Pilih Crew yang Ingin Diperbarui:</label>
-          <select id="selectCrew"></select>
-        </div>
-        <div class="grid-2">
-          <div class="form-group"><label>Nama Lengkap</label><input type="text" id="fNama"></div>
-          <div class="form-group"><label>Jabatan</label><input type="text" id="fJabatan"></div>
-          <div class="form-group"><label>No. Buku Pelaut</label><input type="text" id="fBuku"></div>
-          <div class="form-group"><label>Masa Berlaku Buku Pelaut</label><input type="text" id="fBukuExp"></div>
-          <div class="form-group"><label>No. Ijazah (CoC)</label><input type="text" id="fCoc"></div>
-          <div class="form-group"><label>No. Endorsement (CoE)</label><input type="text" id="fCoe"></div>
-          <div class="form-group"><label>Masa Berlaku Endorse</label><input type="text" id="fCoeExp"></div>
-          <div class="form-group"><label>No. Sertifikat BST</lab
+        <tbody id="crewTbody">
+<tr data-cat="officer" data-warn="0"><td class="center">1</td><td class="bold">WENSESLAUS S. ONTHONI</td><td>Nakhoda</td><td class="center">F 343337</td><td class="center">23 Apr 2027</td><td class="center">6200503511N20223</td><td class="center">6200503511N20223</td><td class="center">31 Okt 2028</td><td class="center">6200503511015225</td><td class="center">06 Nov 2030</td><td>-</td></tr>
+<tr data-cat="officer" data-warn="0"><td class="center">2</td><td class="bold">MUHAMMAD SHUFI</td><td>Mualim I</td><td class="center">H 013082</td><td class="center">04 Apr 2027</td><td class="center">6201009073N20225</td><td class="center">6201009073N20225</td><td class="center">10 Des 2030</td><td class="center">6201009073010225</td><td class="center">06 Nov 2030</td><td>-</td></tr>
+<tr data-cat="officer" data-warn="1"><td class="center">3</td><td class="bold">BOY FRRY HERLANDHO TUMBOL</td><td>Mualim II</td><td class="center">G 138521</td><td class="center">10 Feb 2027</td><td class="center">6200096620M30217</td><td class="center">6200096620M30221</td><td class="center"><span class="badge badge-warn">Dalam Proses Perpanjangan (Suket BP3IP s/d 01 Jan 2027)</span></td><td class="center">6200096620010121</td><td class="center"><span class="badge badge-warn">Dalam Proses Perpanjangan (Bukti Daftar STIP)</span></td><td>-</td></tr>
+<tr data-cat="officer" data-warn="0"><td class="center">4</td><td class="bold">ESRON STEPANUS</td><td>Mualim III</td><td class="center">G 107053</td><td class="center">25 Okt 2028</td><td class="center">6212009920N32424</td><td class="center">6212009920N32424</td><td class="center">13 Jun 2029</td><td class="center">6212009920012425</td><td class="center">04 Mar 2030</td><td>-</td></tr>
+<tr data-cat="officer" data-warn="0"><td class="center">5</td><td class="bold">SUGIONO</td><td>KKM</td><td class="center">I 050012</td><td class="center">18 Okt 2028</td><td class="center">6200197297T20226</td><td class="center">6200197297T20226</td><td class="center">07 Mei 2031</td><td class="center">6200197297010325</td><td class="center">12 Sep 2030</td><td>-</td></tr>
+<tr data-cat="officer" data-warn="0"><td class="center">6</td><td class="bold">PINAL</td><td>Masinis I</td><td class="center">J 074766</td><td class="center">09 Jan 2028</td><td class="center">6211728194T30624</td><td class="center">6211728194T30624</td><td class="center">24 Jul 2029</td><td class="center">6211728194010622</td><td class="center">25 Mar 2027</td><td>-</td></tr>
+<tr data-cat="officer" data-warn="1"><td class="center">7</td><td class="bold">FEBRYAN LOGO</td><td>Masinis III</td><td class="center">I 048620</td><td class="center">14 Apr 2028</td><td class="center">6212143745T32425</td><td class="center">6212143745T32425</td><td class="center">05 Jun 2030</td><td class="center">6212143745012421</td><td class="center"><span class="badge badge-warn">28 Des 2026</span></td><td>-</td></tr>
+<tr data-cat="rating" data-warn="0"><td class="center">8</td><td class="bold">WARENS TARONTONG</td><td>Bosun</td><td class="center">L 110329</td><td class="center">08 Feb 2029</td><td class="center">-</td><td class="center">-</td><td class="center">-</td><td class="center">6211850135015225</td><td class="center">19 Des 2030</td><td>Rating Nav. Watch: 6211850135335225</td></tr>
+<tr data-cat="rating" data-warn="0"><
