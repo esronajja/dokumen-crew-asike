@@ -3,14 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KM. ASIKE GLOBAL — Rekap Dokumen Crew & Panel Admin</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<title>MV. ASIKE GLOBAL — Rekap Dokumen Crew &amp; Edit Dokumen</title>
 <style>
   :root {
-    --navy: #0f2544;
-    --navy-light: #1b365d;
-    --accent: #0ea5e9;
-    --bg: #f1f5f9;
+    --navy-950: #060f1e;
+    --navy-900: #0b192c;
+    --navy-800: #13294b;
+    --cyan-500: #0ea5e9;
+    --cyan-400: #38bdf8;
+    --red-600: #dc2626;
+    --bg: #eef2f6;
     --card: #ffffff;
     --text: #0f172a;
     --muted: #475569;
@@ -22,144 +24,425 @@
     --danger-bg: #fee2e2;
     --danger-text: #991b1b;
   }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 48px; }
+
+  /* Tulisan Bergerak Merah di Atas */
+  .ticker-bar {
+    background: linear-gradient(90deg, #fff1f2 0%, #ffe4e6 50%, #fff1f2 100%);
+    border-bottom: 2px solid var(--red-600);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 7px 0;
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.12);
+  }
+  .ticker-track {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marqueeScroll 18s linear infinite;
+  }
+  .ticker-bar:hover .ticker-track { animation-play-state: paused; }
+  .ticker-text {
+    color: var(--red-600);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ticker-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--red-600); display: inline-block;
+  }
+  @keyframes marqueeScroll {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+  }
+
+  /* Header Bar */
   .topbar {
-    background: var(--navy); color: #fff; padding: 12px 16px;
-    display: flex; justify-content: space-between; align-items: center;
-    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+    color: #fff;
+    padding: 13px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 33px;
+    z-index: 110;
+    box-shadow: 0 6px 20px rgba(6, 15, 30, 0.25);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
   }
-  .topbar h1 { margin: 0; font-size: 15px; letter-spacing: 0.3px; }
-  .topbar small { display: block; font-size: 11px; color: #93c5fd; }
+  .brand-wrap { display: flex; align-items: center; gap: 11px; }
+  .brand-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--cyan-500), #2563eb);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #fff;
+    box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
+  }
+  .topbar h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.4px; }
+  .topbar small { display: block; font-size: 11px; color: var(--cyan-400); font-weight: 500; }
+  .top-actions { display: flex; gap: 8px; }
+
   .btn {
-    border: none; border-radius: 6px; padding: 8px 12px; font-size: 12px;
-    font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    border: none; border-radius: 8px; padding: 9px 14px; font-size: 12px;
+    font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-navy { background: var(--navy-light); color: #fff; }
-  .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
-  .btn-danger { background: #dc2626; color: #fff; }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan-500), #2563eb);
+    color: #fff; box-shadow: 0 3px 10px rgba(14, 165, 233, 0.35);
+  }
+  .btn-navy { background: var(--navy-800); color: #fff; }
+  .btn-outline { background: #ffffff; color: var(--navy-900); border: 1px solid var(--border); }
+  .btn-danger { background: var(--red-600); color: #fff; }
   .btn-success { background: #16a34a; color: #fff; }
-  .container { max-width: 1200px; margin: 14px auto; padding: 0 12px; }
+
+  .container { max-width: 1260px; margin: 16px auto; padding: 0 12px; }
+
+  /* KPI Cards */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px; margin-bottom: 14px;
+  }
+  .stat-card {
+    background: #fff; border-radius: 10px; padding: 12px 14px;
+    border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .stat-card span { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-card strong { font-size: 20px; font-weight: 800; color: var(--navy-900); margin-top: 4px; }
+  .stat-card.ok strong { color: #15803d; }
+  .stat-card.warn strong { color: #b45309; }
+
+  /* Document Sheet */
   .doc-sheet {
-    background: var(--card); border-radius: 8px; padding: 18px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08); border: 1px solid var(--border);
+    background: var(--card); border-radius: 12px; padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06); border: 1px solid #dbe3ec;
   }
-  .doc-header { text-align: center; border-bottom: 2px solid var(--navy); padding-bottom: 10px; margin-bottom: 12px; }
-  .doc-header h2 { margin: 0; font-size: 16px; color: var(--navy); text-transform: uppercase; }
-  .doc-header p { margin: 3px 0 0; font-size: 12px; font-weight: 700; color: var(--navy-light); }
+  .doc-header {
+    text-align: center; border-bottom: 2.5px solid var(--navy-800);
+    padding-bottom: 12px; margin-bottom: 14px;
+  }
+  .doc-header .company-title {
+    margin: 0 0 3px; font-size: 15px; font-weight: 800; color: var(--red-600); letter-spacing: 0.5px;
+  }
+  .doc-header h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy-900); text-transform: uppercase; }
+  .doc-header .sub-vessel { margin: 3px 0 0; font-size: 12px; font-weight: 700; color: var(--navy-800); }
+
   .meta-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 8px; background: #f8fafc; padding: 10px; border-radius: 6px;
-    border: 1px solid #e2e8f0; margin-bottom: 12px; font-size: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 11px 14px; border-radius: 8px; border: 1px solid #cbd5e1;
+    margin-bottom: 14px; font-size: 12px;
   }
-  .search-bar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-  .search-bar input {
-    flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border);
-    border-radius: 6px; font-size: 13px;
+  .meta-item strong { color: var(--navy-800); }
+
+  .toolbar {
+    display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center;
   }
-  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 980px; }
+  .toolbar input {
+    flex: 1; min-width: 210px; padding: 9px 13px; border: 1.5px solid #cbd5e1;
+    border-radius: 8px; font-size: 13px; outline: none;
+  }
+  .toolbar input:focus { border-color: var(--cyan-500); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    padding: 7px 11px; border-radius: 20px; border: 1px solid #cbd5e1;
+    background: #fff; font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .pill.active { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
+
+  .table-wrap {
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border-radius: 8px; border: 1px solid #cbd5e1;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 1020px; }
   th {
-    background: var(--navy-light); color: #fff; padding: 8px 6px;
-    text-align: center; border: 1px solid var(--navy); font-weight: 600;
+    background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+    color: #fff; padding: 10px 7px; text-align: center;
+    border: 1px solid #1e3a5f; font-weight: 700;
   }
-  td { padding: 7px 6px; border: 1px solid var(--border); vertical-align: middle; }
+  td { padding: 8px 7px; border: 1px solid #cbd5e1; vertical-align: middle; }
   tr:nth-child(even) td { background: #f8fafc; }
+  tr:hover td { background: #eff6ff; }
   .center { text-align: center; }
   .bold { font-weight: 700; }
-  .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
-  .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
-  .badge-danger { background: var(--danger-bg); color: var(--danger-text); }
-  .note-box {
-    margin-top: 12px; padding: 8px 10px; background: #f8fafc;
-    border-left: 3px solid var(--navy-light); font-size: 11.5px; font-style: italic;
+  .badge {
+    display: inline-block; padding: 3px 7px; border-radius: 5px;
+    font-size: 10.5px; font-weight: 700; line-height: 1.35;
   }
-  .sig-grid {
-    display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px;
-    margin-top: 18px; align-items: end; text-align: center; font-size: 12px;
-  }
-  .sig-box { min-height: 115px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
-  .sig-img { max-height: 62px; max-width: 160px; object-fit: contain; margin: 4px auto; }
-  .sig-line { font-weight: 700; text-decoration: underline; margin-top: 4px; }
-  .qr-box { display: flex; flex-direction: column; align-items: center; padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px; }
-  .qr-box small { font-size: 9.5px; color: var(--navy); margin-top: 4px; word-break: break-all; max-width: 155px; }
+  .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #fcd34d; }
+  .badge-danger { background: var(--danger-bg); color: var(--danger-text); border: 1px solid #fca5a5; }
 
+  .note-box {
+    margin-top: 14px; padding: 9px 12px; background: #f8fafc;
+    border-left: 4px solid var(--navy-800); border-radius: 0 6px 6px 0;
+    font-size: 11.5px; font-style: italic; color: #334155;
+  }
+
+  /* Signature & QR Verification Footer */
+  .sig-grid {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px;
+    margin-top: 20px; align-items: end; text-align: center; font-size: 12px;
+  }
+  .sig-box {
+    min-height: 146px; display: flex; flex-direction: column;
+    justify-content: space-between; align-items: center;
+  }
+  .sig-img {
+    max-height: 92px; max-width: 210px; object-fit: contain;
+    margin: 2px auto; mix-blend-mode: multiply;
+  }
+  .sig-line { font-weight: 800; text-decoration: underline; margin-top: 4px; color: var(--navy-900); }
+  .sig-role { font-weight: 700; font-size: 11px; color: var(--muted); }
+  .qr-box {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #f8fafc;
+  }
+  .qr-box img { width: 96px; height: 96px; display: block; }
+  .qr-box small { font-size: 9.5px; color: var(--navy-800); font-weight: 600; margin-top: 5px; word-break: break-all; max-width: 165px; }
+
+  /* Modal Edit Dokumen */
   .modal-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
-    z-index: 200; overflow-y: auto; padding: 14px;
+    display: none; position: fixed; inset: 0; background: rgba(6, 15, 30, 0.75);
+    z-index: 250; overflow-y: auto; padding: 14px;
   }
   .modal-card {
-    background: #fff; max-width: 680px; margin: 10px auto; border-radius: 10px;
-    padding: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    background: #fff; max-width: 700px; margin: 12px auto; border-radius: 14px;
+    padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.35);
   }
   .modal-head {
     display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
   }
-  .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
   .tab-btn {
-    padding: 7px 11px; border-radius: 6px; border: 1px solid var(--border);
-    background: #f1f5f9; font-size: 12px; font-weight: 600; cursor: pointer;
+    padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .tab-btn.active { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
   .form-group { margin-bottom: 10px; }
-  .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--navy-900); }
   .form-group input, .form-group select {
-    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px;
+    width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
   }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   canvas.sig-pad {
-    border: 1.5px dashed #64748b; border-radius: 6px; background: #fff;
-    width: 100%; height: 130px; touch-action: none; display: block;
+    border: 1.5px dashed #64748b; border-radius: 8px; background: #fff;
+    width: 100%; height: 140px; touch-action: none; display: block;
   }
+
+  @media (max-width: 680px) {
+    .sig-grid { grid-template-columns: 1fr; gap: 16px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  /* PENGATURAN CETAK FULL 1 HALAMAN A4 RAPI */
   @media print {
-    .topbar, .search-bar, .no-print { display: none !important; }
-    body { background: #fff; padding: 0; }
-    .container { max-width: 100%; margin: 0; padding: 0; }
-    .doc-sheet { border: none; box-shadow: none; padding: 0; }
-    @page { size: A4 landscape; margin: 8mm; }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      width: 297mm;
+      height: 210mm;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+    }
+    @page {
+      size: A4 landscape;
+      margin: 5mm 6mm;
+    }
+    .ticker-bar, .topbar, .stats-grid, .toolbar, .modal-backdrop, .no-print {
+      display: none !important;
+    }
+    .container {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .doc-sheet {
+      width: 100% !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .doc-header {
+      padding-bottom: 5px !important;
+      margin-bottom: 6px !important;
+      border-bottom-width: 2px !important;
+    }
+    .doc-header .company-title { font-size: 12pt !important; margin-bottom: 1px !important; }
+    .doc-header h2 { font-size: 13pt !important; }
+    .doc-header .sub-vessel { font-size: 10pt !important; }
+    .meta-grid {
+      display: flex !important;
+      justify-content: space-between !important;
+      padding: 5px 10px !important;
+      margin-bottom: 6px !important;
+      font-size: 8.5pt !important;
+    }
+    .table-wrap {
+      overflow: visible !important;
+      border-radius: 0 !important;
+    }
+    table {
+      width: 100% !important;
+      min-width: 0 !important;
+      table-layout: fixed !important;
+      font-size: 7pt !important;
+      line-height: 1.15 !important;
+    }
+    th {
+      padding: 4px 3px !important;
+      font-size: 7.2pt !important;
+      word-wrap: break-word !important;
+    }
+    td {
+      padding: 3px 3px !important;
+      word-wrap: break-word !important;
+    }
+    th:nth-child(1), td:nth-child(1) { width: 2.8%; }
+    th:nth-child(2), td:nth-child(2) { width: 13.5%; }
+    th:nth-child(3), td:nth-child(3) { width: 9%; }
+    th:nth-child(4), td:nth-child(4) { width: 7.5%; }
+    th:nth-child(5), td:nth-child(5) { width: 8%; }
+    th:nth-child(6), td:nth-child(6) { width: 10%; }
+    th:nth-child(7), td:nth-child(7) { width: 10%; }
+    th:nth-child(8), td:nth-child(8) { width: 10%; }
+    th:nth-child(9), td:nth-child(9) { width: 10%; }
+    th:nth-child(10), td:nth-child(10) { width: 9.2%; }
+    th:nth-child(11), td:nth-child(11) { width: 10%; }
+    .badge {
+      padding: 1px 3px !important;
+      font-size: 6.5pt !important;
+      line-height: 1.1 !important;
+    }
+    .note-box {
+      margin-top: 6px !important;
+      padding: 4px 8px !important;
+      font-size: 7.5pt !important;
+    }
+    .sig-grid {
+      margin-top: 8px !important;
+      gap: 10px !important;
+      font-size: 8.5pt !important;
+      page-break-inside: avoid !important;
+    }
+    .sig-box {
+      min-height: 92px !important;
+    }
+    .sig-img {
+      max-height: 62px !important;
+      max-width: 155px !important;
+    }
+    .qr-box {
+      padding: 4px 6px !important;
+    }
+    .qr-box img, .qr-box canvas {
+      width: 66px !important;
+      height: 66px !important;
+    }
+    .qr-box small {
+      font-size: 6.5pt !important;
+      max-width: 145px !important;
+    }
   }
 </style>
 </head>
 <body>
 
-<div class="topbar no-print">
-  <div>
-    <h1>KM. ASIKE GLOBAL</h1>
-    <small>Sistem Rekap Dokumen Crew & Panel Admin</small>
+<!-- TULISAN BERGERAK MERAH DI ATAS -->
+<div class="ticker-bar no-print">
+  <div class="ticker-track">
+    <span class="ticker-text">
+      <span class="ticker-dot"></span>
+      MV.ASIKE GLOBAL - PT.MANDIRI SEJAHTERA ABADI LINE
+      <span class="ticker-dot"></span>
+      SISTEM MONITORING MASA BERLAKU SERTIFIKAT &amp; DOKUMEN AWAK KAPAL
+      <span class="ticker-dot"></span>
+      MV.ASIKE GLOBAL - PT.MANDIRI SEJAHTERA ABADI LINE
+    </span>
   </div>
-  <div style="display:flex; gap:6px;">
-    <button class="btn btn-outline" onclick="window.print()">Cetak PDF</button>
-    <button class="btn btn-primary" onclick="openAdminModal()">Panel Admin</button>
+</div>
+
+<div class="topbar no-print">
+  <div class="brand-wrap">
+    <div class="brand-icon">AG</div>
+    <div>
+      <h1>MV. ASIKE GLOBAL</h1>
+      <small>PT. MANDIRI SEJAHTERA ABADI LINE</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="btn btn-outline" id="btnPrint">Cetak A4</button>
+    <button type="button" class="btn btn-primary" id="btnOpenAdmin">EDIT DOKUMEN</button>
   </div>
 </div>
 
 <div class="container">
+  <div class="stats-grid no-print">
+    <div class="stat-card">
+      <span>Total Awak Kapal</span>
+      <strong id="statTotal">21</strong>
+    </div>
+    <div class="stat-card ok">
+      <span>Dokumen Aktif</span>
+      <strong id="statOk">19</strong>
+    </div>
+    <div class="stat-card warn">
+      <span>Proses / Perhatian</span>
+      <strong id="statWarn">2</strong>
+    </div>
+    <div class="stat-card">
+      <span>Pelabuhan</span>
+      <strong style="font-size:13px; margin-top:8px;" id="statRoute">Teluk Bayur — Belawan</strong>
+    </div>
+  </div>
+
   <div class="doc-sheet">
     <div class="doc-header">
+      <p class="company-title" id="dispCompany">PT. MANDIRI SEJAHTERA ABADI LINE ( JAKARTA )</p>
       <h2>Rekapitulasi Masa Berlaku Dokumen Awak Kapal</h2>
-      <p id="dispCompany">PT. MANDIRI SEJAHTERA ABADI LINE ( JAKARTA )</p>
+      <div class="sub-vessel" id="dispVesselSub">MV. ASIKE GLOBAL</div>
     </div>
 
     <div class="meta-grid">
-      <div><strong>Nama Kapal:</strong> <span id="dispVessel">KM. ASIKE GLOBAL</span></div>
-      <div><strong>Pelabuhan:</strong> <span id="dispRoute">Teluk Bayur — Belawan</span></div>
-      <div><strong>Jumlah Awak:</strong> <span id="dispCount">21 Orang</span></div>
-      <div><strong>Update Terakhir:</strong> <span id="dispUpdated">06 Des 2026</span></div>
+      <div class="meta-item"><strong>Nama Kapal:</strong> <span id="dispVessel">MV. ASIKE GLOBAL</span></div>
+      <div class="meta-item"><strong>Pelabuhan:</strong> <span id="dispRoute">Teluk Bayur — Belawan</span></div>
+      <div class="meta-item"><strong>Jumlah Awak:</strong> <span id="dispCount">21 Orang</span></div>
+      <div class="meta-item"><strong>Update Terakhir:</strong> <span id="dispUpdated">06 Des 2026</span></div>
     </div>
 
-    <div class="search-bar no-print">
-      <input type="text" id="searchInput" placeholder="Cari nama crew, jabatan, atau nomor dokumen..." oninput="renderTable()">
+    <div class="toolbar no-print">
+      <input type="text" id="searchInput" placeholder="Cari nama crew, jabatan, nomor buku pelaut, CoC, atau BST...">
+      <div class="filter-pills">
+        <button type="button" class="pill active" data-filter="all">Semua (21)</button>
+        <button type="button" class="pill" data-filter="officer">Perwira</button>
+        <button type="button" class="pill" data-filter="rating">Rating &amp; Cadet</button>
+        <button type="button" class="pill" data-filter="warn">Proses / Perhatian</button>
+      </div>
     </div>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th style="width:32px;">No</th>
+            <th>No</th>
             <th>Nama Lengkap</th>
             <th>Jabatan</th>
             <th>No. Buku Pelaut</th>
@@ -183,59 +466,59 @@
     <div class="sig-grid">
       <div class="sig-box">
         <div>Mengetahui,</div>
-        <img id="imgSigMaster" class="sig-img" style="display:none;" alt="TTD Nakhoda">
+        <img id="imgSigMaster" class="sig-img" alt="TTD &amp; Stempel Nakhoda">
         <div>
           <div class="sig-line" id="dispMaster">WENSESLAUS S. ONTHONI</div>
-          <div class="bold" style="font-size:11px;">NAKHODA</div>
+          <div class="sig-role">NAKHODA</div>
         </div>
       </div>
 
       <div class="qr-box">
-        <div style="font-size:10px; font-weight:700; color:var(--navy); margin-bottom:4px;">VERIFIKASI ONLINE</div>
+        <div style="font-size:9.5px; font-weight:800; color:var(--navy-900); margin-bottom:3px;">VERIFIKASI ONLINE</div>
         <div id="qrcode"></div>
         <small id="dispQrUrl">https://esronajja.github.io/dokumen-crew-asike/</small>
       </div>
 
       <div class="sig-box">
         <div>Dibuat oleh,</div>
-        <img id="imgSigOfficer" class="sig-img" style="display:none;" alt="TTD Third Officer">
+        <img id="imgSigOfficer" class="sig-img" alt="TTD &amp; Stempel Third Officer">
         <div>
           <div class="sig-line" id="dispOfficer">ESRON STEPANUS</div>
-          <div class="bold" style="font-size:11px;">THIRD OFFICER</div>
+          <div class="sig-role">THIRD OFFICER</div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL PANEL ADMIN -->
-<div class="modal-backdrop" id="adminModal">
+<!-- MODAL EDIT DOKUMEN -->
+<div class="modal-backdrop no-print" id="adminModal">
   <div class="modal-card">
     <div class="modal-head">
-      <strong style="font-size:15px; color:var(--navy);">Panel Admin Kapal (Android / HP)</strong>
-      <button class="btn btn-outline" onclick="closeAdminModal()">Tutup</button>
+      <strong style="font-size:15px; color:var(--navy-900);">Edit Dokumen Kapal (Android / HP)</strong>
+      <button type="button" class="btn btn-outline" id="btnCloseAdmin">Tutup</button>
     </div>
 
     <div id="loginView">
       <div class="form-group">
-        <label>PIN Admin (Default: 1234)</label>
-        <input type="password" id="pinInput" inputmode="numeric" placeholder="Masukkan PIN Admin">
+        <label>Masukkan PIN Edit Dokumen:</label>
+        <input type="password" id="pinInput" inputmode="numeric" placeholder="Masukkan PIN (301298)">
       </div>
-      <button class="btn btn-navy" style="width:100%; justify-content:center;" onclick="checkPin()">Masuk Panel Admin</button>
+      <button type="button" class="btn btn-navy" style="width:100%; justify-content:center;" id="btnCheckPin">Buka Editor Dokumen</button>
     </div>
 
     <div id="adminContent" style="display:none;">
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tabCrew', this)">1. Update Dokumen Crew</button>
-        <button class="tab-btn" onclick="switchTab('tabSig', this)">2. Tanda Tangan Digital</button>
-        <button class="tab-btn" onclick="switchTab('tabInfo', this)">3. Info Kapal & Export</button>
+        <button type="button" class="tab-btn active" data-tab="tabCrew">1. Update Dokumen Crew</button>
+        <button type="button" class="tab-btn" data-tab="tabSig">2. Tanda Tangan &amp; Stempel</button>
+        <button type="button" class="tab-btn" data-tab="tabInfo">3. Info Kapal &amp; Backup</button>
       </div>
 
       <!-- TAB 1: UPDATE CREW -->
       <div id="tabCrew" class="tab-pane active">
         <div class="form-group">
           <label>Pilih Crew yang Ingin Diperbarui:</label>
-          <select id="selectCrew" onchange="loadCrewToForm()"></select>
+          <select id="selectCrew"></select>
         </div>
         <div class="grid-2">
           <div class="form-group"><label>Nama Lengkap</label><input type="text" id="fNama"></div>
@@ -245,322 +528,4 @@
           <div class="form-group"><label>No. Ijazah (CoC)</label><input type="text" id="fCoc"></div>
           <div class="form-group"><label>No. Endorsement (CoE)</label><input type="text" id="fCoe"></div>
           <div class="form-group"><label>Masa Berlaku Endorse</label><input type="text" id="fCoeExp"></div>
-          <div class="form-group"><label>No. Sertifikat BST</label><input type="text" id="fBst"></div>
-          <div class="form-group"><label>Masa Berlaku BST</label><input type="text" id="fBstExp"></div>
-          <div class="form-group"><label>Sertifikat Rating / Able</label><input type="text" id="fRating"></div>
-        </div>
-        <div style="display:flex; gap:8px; margin-top:6px;">
-          <button class="btn btn-success" style="flex:1; justify-content:center;" onclick="saveCrewForm()">Simpan Perubahan Crew</button>
-          <button class="btn btn-primary" onclick="addNewCrew()">+ Tambah Crew</button>
-        </div>
-      </div>
-
-      <!-- TAB 2: TANDA TANGAN DIGITAL -->
-      <div id="tabSig" class="tab-pane">
-        <div class="form-group">
-          <label>Pilih Pejabat Penandatangan:</label>
-          <select id="sigTarget" onchange="clearPad()">
-            <option value="officer">Pembuat Dokumen — ESRON STEPANUS (THIRD OFFICER)</option>
-            <option value="master">Mengetahui — WENSESLAUS S. ONTHONI (NAKHODA)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Goreskan Tanda Tangan di Layar HP:</label>
-          <canvas id="sigCanvas" class="sig-pad"></canvas>
-          <div style="display:flex; gap:8px; margin-top:6px;">
-            <button class="btn btn-outline" onclick="clearPad()">Hapus Coretan</button>
-            <button class="btn btn-success" onclick="saveCanvasSig()">Simpan Tanda Tangan</button>
-            <button class="btn btn-danger" onclick="removeSig()">Hapus TTD Tersimpan</button>
-          </div>
-        </div>
-        <div class="form-group" style="margin-top:12px;">
-          <label>Atau Upload Gambar TTD / Stempel (PNG/JPG):</label>
-          <input type="file" accept="image/*" onchange="uploadSigFile(event)">
-        </div>
-      </div>
-
-      <!-- TAB 3: INFO KAPAL & EXPORT -->
-      <div id="tabInfo" class="tab-pane">
-        <div class="form-group"><label>Nama Perusahaan</label><input type="text" id="cfgCompany"></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Nama Kapal</label><input type="text" id="cfgVessel"></div>
-          <div class="form-group"><label>Pelabuhan (Asal — Tujuan)</label><input type="text" id="cfgRoute"></div>
-          <div class="form-group"><label>Nama Nakhoda</label><input type="text" id="cfgMaster"></div>
-          <div class="form-group"><label>Nama Pembuat (Third Officer)</label><input type="text" id="cfgOfficer"></div>
-        </div>
-        <div class="form-group"><label>URL QR Code Online (GitHub Pages)</label><input type="text" id="cfgUrl"></div>
-        <div class="form-group"><label>Ganti PIN Admin</label><input type="text" id="cfgPin" placeholder="Biarkan kosong jika tidak diubah"></div>
-        <button class="btn btn-success" style="width:100%; justify-content:center; margin-bottom:10px;" onclick="saveInfoConfig()">Simpan Pengaturan</button>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-navy" style="flex:1; justify-content:center;" onclick="exportJsonBackup()">Export Backup JSON</button>
-          <button class="btn btn-outline" style="flex:1; justify-content:center;" onclick="resetDefaultData()">Reset Data Awal</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-const DEFAULT_CONFIG = {
-  company: "PT. MANDIRI SEJAHTERA ABADI LINE ( JAKARTA )",
-  vessel: "KM. ASIKE GLOBAL",
-  route: "Teluk Bayur — Belawan",
-  master: "WENSESLAUS S. ONTHONI",
-  officer: "ESRON STEPANUS",
-  url: "https://esronajja.github.io/dokumen-crew-asike/",
-  pin: "1234",
-  sigMaster: "",
-  sigOfficer: ""
-};
-
-const DEFAULT_CREW = [
-  { nama:"WENSESLAUS S. ONTHONI", jabatan:"Nakhoda", buku:"F 343337", bukuExp:"23 Apr 2027", coc:"6200503511N20223", coe:"6200503511N20223", coeExp:"31 Okt 2028", bst:"6200503511015225", bstExp:"06 Nov 2030", rating:"-" },
-  { nama:"MUHAMMAD SHUFI", jabatan:"Mualim I", buku:"H 013082", bukuExp:"04 Apr 2027", coc:"6201009073N20225", coe:"6201009073N20225", coeExp:"10 Des 2030", bst:"6201009073010225", bstExp:"06 Nov 2030", rating:"-" },
-  { nama:"BOY FRRY HERLANDHO TUMBOL", jabatan:"Mualim II", buku:"G 138521", bukuExp:"10 Feb 2027", coc:"6200096620M30217", coe:"6200096620M30221", coeExp:"Dalam Proses Perpanjangan (Suket BP3IP s/d 01 Jan 2027)", bst:"6200096620010121", bstExp:"Dalam Proses Perpanjangan (Bukti Daftar STIP)", rating:"-" },
-  { nama:"ESRON STEPANUS", jabatan:"Mualim III", buku:"G 107053", bukuExp:"25 Okt 2028", coc:"6212009920N32424", coe:"6212009920N32424", coeExp:"13 Jun 2029", bst:"6212009920012425", bstExp:"04 Mar 2030", rating:"-" },
-  { nama:"SUGIONO", jabatan:"KKM", buku:"I 050012", bukuExp:"18 Okt 2028", coc:"6200197297T20226", coe:"6200197297T20226", coeExp:"07 Mei 2031", bst:"6200197297010325", bstExp:"12 Sep 2030", rating:"-" },
-  { nama:"PINAL", jabatan:"Masinis I", buku:"J 074766", bukuExp:"09 Jan 2028", coc:"6211728194T30624", coe:"6211728194T30624", coeExp:"24 Jul 2029", bst:"6211728194010622", bstExp:"25 Mar 2027", rating:"-" },
-  { nama:"FEBRYAN LOGO", jabatan:"Masinis III", buku:"I 048620", bukuExp:"14 Apr 2028", coc:"6212143745T32425", coe:"6212143745T32425", coeExp:"05 Jun 2030", bst:"6212143745012421", bstExp:"28 Des 2026", rating:"-" },
-  { nama:"WARENS TARONTONG", jabatan:"Bosun", buku:"L 110329", bukuExp:"08 Feb 2029", coc:"-", coe:"-", coeExp:"-", bst:"6211850135015225", bstExp:"19 Des 2030", rating:"Rating Nav. Watch: 6211850135335225" },
-  { nama:"HERDY BAGAS DWIPRAJAYA", jabatan:"Juru Mudi", buku:"F 047534", bukuExp:"28 Jan 2027", coc:"-", coe:"-", coeExp:"-", bst:"6211433444010524", bstExp:"20 Sep 2029", rating:"-" },
-  { nama:"MARIANTO RENDI", jabatan:"Juru Mudi", buku:"L 074105", bukuExp:"06 Okt 2028", coc:"-", coe:"-", coeExp:"-", bst:"6212538334010425", bstExp:"30 Okt 2030", rating:"Rating Nav. Watch: 6212538334330425" },
-  { nama:"FREDY", jabatan:"Juru Mudi", buku:"L 074100", bukuExp:"06 Okt 2028", coc:"-", coe:"-", coeExp:"-", bst:"6212538338010425", bstExp:"30 Okt 2030", rating:"Rating Nav. Watch: 6212538338330425" },
-  { nama:"NUR KHAJIB", jabatan:"Mandor Mesin", buku:"I 090680", bukuExp:"13 Jan 2027", coc:"6201288931T50324", coe:"6201288931T50324", coeExp:"30 Sep 2029", bst:"-", bstExp:"-", rating:"-" },
-  { nama:"SULTAN ADITYA GUNTUR", jabatan:"Juru Minyak (Oiler)", buku:"L 084842", bukuExp:"04 Des 2028", coc:"-", coe:"-", coeExp:"-", bst:"6212522303010125", bstExp:"23 Mei 2030", rating:"Rating Engine Watch: 6212522303350126" },
-  { nama:"RIVAL", jabatan:"Juru Minyak (Oiler)", buku:"M 097395", bukuExp:"29 Okt 2029", coc:"-", coe:"-", coeExp:"-", bst:"6212651150010426", bstExp:"25 Sep 2031", rating:"Rating Engine Watch: 6212651150350426" },
-  { nama:"LUIS PERNANDO", jabatan:"Juru Minyak (Oiler)", buku:"L 048255", bukuExp:"18 Jul 2028", coc:"-", coe:"-", coeExp:"-", bst:"6212527095010425", bstExp:"18 Jun 2030", rating:"Rating Engine Watch: 6212527095350425" },
-  { nama:"LANDI ADI WIBAWA", jabatan:"Juru Masak", buku:"G 044815", bukuExp:"24 Mar 2028", coc:"-", coe:"-", coeExp:"-", bst:"6201013464010126", bstExp:"22 Apr 2031", rating:"Able Seafarer Deck: 6201013464340222" },
-  { nama:"RAMADHAN VIGO SAPUTRA", jabatan:"Cadet Deck", buku:"M 060493", bukuExp:"20 Agu 2029", coc:"-", coe:"-", coeExp:"-", bst:"6212529961010326", bstExp:"12 Mei 2031", rating:"-" },
-  { nama:"MUHAMMAD CAHYA SAPUTRA", jabatan:"Cadet Deck", buku:"M 060492", bukuExp:"20 Agu 2029", coc:"-", coe:"-", coeExp:"-", bst:"6212529873010326", bstExp:"12 Mei 2031", rating:"-" },
-  { nama:"MARIO MARSELINO PORODISA", jabatan:"Cadet Deck", buku:"L 056799", bukuExp:"20 Agu 2028", coc:"-", coe:"-", coeExp:"-", bst:"6212511005010125", bstExp:"14 Mar 2030", rating:"-" },
-  { nama:"THANASIUS A. GINTING", jabatan:"Cadet Engineer", buku:"M 042676", bukuExp:"27 Agu 2029", coc:"-", coe:"-", coeExp:"-", bst:"6212551083013825", bstExp:"22 Okt 2030", rating:"-" },
-  { nama:"ABI PRAYUDA", jabatan:"Cadet Engineer", buku:"M 042642", bukuExp:"26 Agu 2029", coc:"-", coe:"-", coeExp:"-", bst:"6212433830013824", bstExp:"27 Jun 2029", rating:"-" }
-];
-
-let config = JSON.parse(localStorage.getItem("asike_doc_cfg_v2")) || {...DEFAULT_CONFIG};
-let crewList = JSON.parse(localStorage.getItem("asike_doc_crew_v2")) || JSON.parse(JSON.stringify(DEFAULT_CREW));
-
-function saveAll() {
-  localStorage.setItem("asike_doc_cfg_v2", JSON.stringify(config));
-  localStorage.setItem("asike_doc_crew_v2", JSON.stringify(crewList));
-  renderAll();
-}
-
-function formatBadge(val) {
-  if (!val || val === "-") return "-";
-  if (val.includes("Dalam Proses") || val.includes("28 Des 2026")) {
-    return `<span class="badge badge-warn">${val}</span>`;
-  }
-  if (val.toLowerCase().includes("expired")) {
-    return `<span class="badge badge-danger">${val}</span>`;
-  }
-  return val;
-}
-
-function renderTable() {
-  const q = document.getElementById("searchInput").value.toLowerCase();
-  const tbody = document.getElementById("crewTbody");
-  tbody.innerHTML = "";
-  crewList.forEach((c, idx) => {
-    const joined = Object.values(c).join(" ").toLowerCase();
-    if (q && !joined.includes(q)) return;
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td class="center">${idx + 1}</td>
-      <td class="bold">${c.nama}</td>
-      <td>${c.jabatan}</td>
-      <td class="center">${c.buku}</td>
-      <td class="center">${formatBadge(c.bukuExp)}</td>
-      <td class="center">${c.coc}</td>
-      <td class="center">${c.coe}</td>
-      <td class="center">${formatBadge(c.coeExp)}</td>
-      <td class="center">${c.bst}</td>
-      <td class="center">${formatBadge(c.bstExp)}</td>
-      <td>${c.rating}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-function renderAll() {
-  document.getElementById("dispCompany").textContent = config.company;
-  document.getElementById("dispVessel").textContent = config.vessel;
-  document.getElementById("dispRoute").textContent = config.route;
-  document.getElementById("dispCount").textContent = crewList.length + " Orang";
-  document.getElementById("dispMaster").textContent = config.master;
-  document.getElementById("dispOfficer").textContent = config.officer;
-  document.getElementById("dispQrUrl").textContent = config.url;
-
-  const imgM = document.getElementById("imgSigMaster");
-  if (config.sigMaster) { imgM.src = config.sigMaster; imgM.style.display = "block"; }
-  else { imgM.style.display = "none"; }
-
-  const imgO = document.getElementById("imgSigOfficer");
-  if (config.sigOfficer) { imgO.src = config.sigOfficer; imgO.style.display = "block"; }
-  else { imgO.style.display = "none"; }
-
-  const qrEl = document.getElementById("qrcode");
-  qrEl.innerHTML = "";
-  new QRCode(qrEl, { text: config.url, width: 92, height: 92, colorDark: "#0f2544", colorLight: "#ffffff" });
-
-  renderTable();
-}
-
-function openAdminModal() {
-  document.getElementById("adminModal").style.display = "block";
-  document.getElementById("loginView").style.display = "block";
-  document.getElementById("adminContent").style.display = "none";
-  document.getElementById("pinInput").value = "";
-}
-function closeAdminModal() { document.getElementById("adminModal").style.display = "none"; }
-function checkPin() {
-  if (document.getElementById("pinInput").value === config.pin) {
-    document.getElementById("loginView").style.display = "none";
-    document.getElementById("adminContent").style.display = "block";
-    populateAdminForms();
-    initCanvas();
-  } else { alert("PIN salah!"); }
-}
-function switchTab(id, btn) {
-  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  btn.classList.add("active");
-}
-function populateAdminForms() {
-  const sel = document.getElementById("selectCrew");
-  sel.innerHTML = "";
-  crewList.forEach((c, idx) => {
-    const opt = document.createElement("option");
-    opt.value = idx;
-    opt.textContent = `${idx + 1}. ${c.nama} (${c.jabatan})`;
-    sel.appendChild(opt);
-  });
-  loadCrewToForm();
-  document.getElementById("cfgCompany").value = config.company;
-  document.getElementById("cfgVessel").value = config.vessel;
-  document.getElementById("cfgRoute").value = config.route;
-  document.getElementById("cfgMaster").value = config.master;
-  document.getElementById("cfgOfficer").value = config.officer;
-  document.getElementById("cfgUrl").value = config.url;
-}
-function loadCrewToForm() {
-  const c = crewList[document.getElementById("selectCrew").value];
-  if (!c) return;
-  document.getElementById("fNama").value = c.nama;
-  document.getElementById("fJabatan").value = c.jabatan;
-  document.getElementById("fBuku").value = c.buku;
-  document.getElementById("fBukuExp").value = c.bukuExp;
-  document.getElementById("fCoc").value = c.coc;
-  document.getElementById("fCoe").value = c.coe;
-  document.getElementById("fCoeExp").value = c.coeExp;
-  document.getElementById("fBst").value = c.bst;
-  document.getElementById("fBstExp").value = c.bstExp;
-  document.getElementById("fRating").value = c.rating;
-}
-function saveCrewForm() {
-  const idx = document.getElementById("selectCrew").value;
-  crewList[idx] = {
-    nama: document.getElementById("fNama").value.toUpperCase(),
-    jabatan: document.getElementById("fJabatan").value,
-    buku: document.getElementById("fBuku").value,
-    bukuExp: document.getElementById("fBukuExp").value,
-    coc: document.getElementById("fCoc").value,
-    coe: document.getElementById("fCoe").value,
-    coeExp: document.getElementById("fCoeExp").value,
-    bst: document.getElementById("fBst").value,
-    bstExp: document.getElementById("fBstExp").value,
-    rating: document.getElementById("fRating").value
-  };
-  saveAll();
-  populateAdminForms();
-  document.getElementById("selectCrew").value = idx;
-  alert("Data crew berhasil diperbarui!");
-}
-function addNewCrew() {
-  crewList.push({ nama:"CREW BARU", jabatan:"Rating", buku:"-", bukuExp:"-", coc:"-", coe:"-", coeExp:"-", bst:"-", bstExp:"-", rating:"-" });
-  saveAll();
-  populateAdminForms();
-  document.getElementById("selectCrew").value = crewList.length - 1;
-  loadCrewToForm();
-}
-
-let canvas, ctx, drawing = false;
-function initCanvas() {
-  canvas = document.getElementById("sigCanvas");
-  canvas.width = canvas.offsetWidth;
-  canvas.height = canvas.offsetHeight;
-  ctx = canvas.getContext("2d");
-  ctx.lineWidth = 2.5;
-  ctx.lineCap = "round";
-  ctx.strokeStyle = "#0f2544";
-
-  const getPos = e => {
-    const r = canvas.getBoundingClientRect();
-    const t = e.touches ? e.touches[0] : e;
-    return { x: t.clientX - r.left, y: t.clientY - r.top };
-  };
-  const start = e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
-  const move = e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
-  const end = () => { drawing = false; };
-
-  canvas.onmousedown = start; canvas.onmousemove = move; canvas.onmouseup = end;
-  canvas.ontouchstart = start; canvas.ontouchmove = move; canvas.ontouchend = end;
-}
-function clearPad() { if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height); }
-function saveCanvasSig() {
-  const dataUrl = canvas.toDataURL("image/png");
-  if (document.getElementById("sigTarget").value === "master") config.sigMaster = dataUrl;
-  else config.sigOfficer = dataUrl;
-  saveAll();
-  alert("Tanda tangan digital berhasil disimpan!");
-}
-function uploadSigFile(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    if (document.getElementById("sigTarget").value === "master") config.sigMaster = e.target.result;
-    else config.sigOfficer = e.target.result;
-    saveAll();
-    alert("Gambar tanda tangan/stempel berhasil dipasang!");
-  };
-  reader.readAsDataURL(file);
-}
-function removeSig() {
-  if (document.getElementById("sigTarget").value === "master") config.sigMaster = "";
-  else config.sigOfficer = "";
-  saveAll();
-  alert("Tanda tangan dihapus.");
-}
-function saveInfoConfig() {
-  config.company = document.getElementById("cfgCompany").value;
-  config.vessel = document.getElementById("cfgVessel").value;
-  config.route = document.getElementById("cfgRoute").value;
-  config.master = document.getElementById("cfgMaster").value;
-  config.officer = document.getElementById("cfgOfficer").value;
-  config.url = document.getElementById("cfgUrl").value;
-  const newPin = document.getElementById("cfgPin").value.trim();
-  if (newPin) config.pin = newPin;
-  saveAll();
-  alert("Pengaturan kapal & QR Code diperbarui!");
-}
-function exportJsonBackup() {
-  const blob = new Blob([JSON.stringify({config, crewList}, null, 2)], {type: "application/json"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "backup_dokumen_km_asike_global.json";
-  a.click();
-}
-function resetDefaultData() {
-  if (confirm("Kembalikan ke data awal?")) {
-    localStorage.removeItem("asike_doc_cfg_v2");
-    localStorage.removeItem("asike_doc_crew_v2");
-    location.reload();
-  }
-}
-
-renderAll();
-</script>
-</body>
-</html>
+          <div class="form-group"><label>No. Sertifikat BST</lab
